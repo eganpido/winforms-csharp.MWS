@@ -116,7 +116,6 @@ namespace MWS.Controllers
 
             var barcodeExist = from d in db.TrnPullOutItems
                                where d.TrnProductionItem.ProductionBarcode == barcode
-                               && d.PullOutId == pullOutId
                                && d.TrnPullOut.BranchId == currentBranchId
                                select d;
             if (barcodeExist.Any())

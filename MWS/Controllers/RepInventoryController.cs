@@ -758,15 +758,17 @@ namespace MWS.Controllers
                                  && d.TrnProduction.ProductionDate >= startDate
                                  && d.TrnProduction.ProductionDate <= endDate
                                  && d.TrnProduction.BranchId == branchId
-                                 select d;
+                                  select d;
             if (processingItems.Any())
             {
                 foreach (var item in processingItems)
                 {
                     var pullOut = from d in db.TrnPullOutItems
                                      where d.TrnPullOut.IsLocked == true
+                                     && d.TrnPullOut.BranchId == branchId
+                                     && d.TrnProductionItem.TrnProduction.IsLocked == true
                                      && d.ProductionItemId == item.Id
-                                     select d;
+                                  select d;
                     if (!pullOut.Any())
                     {
                         repAdhocProcessingModels.Add(new Models.RepAdhocProcessingModel

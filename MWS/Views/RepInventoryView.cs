@@ -108,6 +108,12 @@ namespace MWS.Views
                     comboBoxSupplier.Visible = true;
                     labelSupplier.Visible = true;
                 }
+                else if (reportId == 8)
+                {
+                    comboBoxBranch.SelectedValue = 1;
+                    comboBoxSupplier.Visible = false;
+                    labelSupplier.Visible = false;
+                }
                 else if (reportId > 4)
                 {
                     comboBoxBranch.SelectedValue = 2;

@@ -84,9 +84,13 @@ namespace MWS.Views
                 new RepAdhocReceivingPDFView(dtStartDate.Value.Date, dtEndDate.Value.Date, Convert.ToInt32(comboBoxBranch.SelectedValue));
             }
 
-            if (reportId == 1004)
+            if (reportId == 7)
             {
                 new RepProductionPDFView(dtStartDate.Value.Date, dtEndDate.Value.Date, Convert.ToInt32(comboBoxBranch.SelectedValue));
+            }
+            if (reportId == 8)
+            {
+                new RepAdhocProcessingPDFView(dtStartDate.Value.Date, dtEndDate.Value.Date, Convert.ToInt32(comboBoxBranch.SelectedValue));
             }
         }
 

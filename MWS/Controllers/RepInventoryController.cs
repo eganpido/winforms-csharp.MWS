@@ -748,6 +748,41 @@ namespace MWS.Controllers
             }
             return repAdhocReceivingModels.OrderBy(a => a.ReceivingBarcode).ToList();
         }
+        public List<Models.RepAdhocProcessingModel> AdhocProcessingReport(DateTime startDate, DateTime endDate, int branchId)
+        {
+            db = new DB.mwsdbDataContext(Modules.SysConnectionStringModule.GetConnectionString());
+            List<Models.RepAdhocProcessingModel> repAdhocProcessingModels = new List<RepAdhocProcessingModel>();
+
+            var processingItems = from d in db.TrnProductionItems
+                                 where d.TrnProduction.IsLocked == true
+                                 && d.TrnProduction.ProductionDate >= startDate
+                                 && d.TrnProduction.ProductionDate <= endDate
+                                 && d.TrnProduction.BranchId == branchId
+                                 select d;
+            if (processingItems.Any())
+            {
+                foreach (var item in processingItems)
+                {
+                    var pullOut = from d in db.TrnPullOutItems
+                                     where d.TrnPullOut.IsLocked == true
+                                     && d.ProductionItemId == item.Id
+                                     select d;
+                    if (!pullOut.Any())
+                    {
+                        repAdhocProcessingModels.Add(new Models.RepAdhocProcessingModel
+                        {
+                            ProductionBarcode = item.ProductionBarcode,
+                            ItemId = item.ItemId,
+                            Item = item.MstItem.ItemDescription,
+                            SizeId = item.SizeId,
+                            Size = item.MstSize.Size,
+                            Classification = item.Classification
+                        });
+                    }
+                }
+            }
+            return repAdhocProcessingModels.OrderBy(a => a.ProductionBarcode).ToList();
+        }
         public List<Models.RepProductionModel> ProductionReport(DateTime startDate, DateTime endDate, int branchId)
         {
             db = new DB.mwsdbDataContext(Modules.SysConnectionStringModule.GetConnectionString());
